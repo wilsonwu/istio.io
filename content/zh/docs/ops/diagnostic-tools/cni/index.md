@@ -18,8 +18,10 @@ Istio CNI 插件日志基于 `PodSpec` 提供了有关插件如何配置应用�
 该插件在容器运行时进程空间中运行，因此您可以在 `kubelet` 日志中看到 CNI 日志条目。
 为了使调试更容易，CNI 插件还将其日志发送到 `istio-cni-node` DaemonSet。
 
-CNI 插件的默认日志级别是 `info`。要获得更详细的日志输出，可以通过编辑
-`values.cni.logLevel` 安装选项并重新启动 CNI DaemonSet Pod 来更改级别。
+CNI 插件的默认日志级别是 `info`。要获得更详细的日志输出，请设置
+`values.cni.logging.level` 安装选项（例如 `cni-plugin:debug,cni-agent:debug`），
+该选项会覆盖 CNI DaemonSet 的 `values.global.logging.level`，
+然后重新启动 CNI DaemonSet Pod。旧的 `values.cni.logLevel` 选项已弃用且不再生效。
 
 Istio CNI DaemonSet Pod 日志还提供了有关 CNI
 插件安装的信息以及[竞争条件和缓解措施](/zh/docs/setup/additional-setup/cni/#race-condition--mitigation)。
