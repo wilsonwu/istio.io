@@ -84,6 +84,24 @@ $ export ISTIOD=$(kubectl get pods -n istio-system -l app=istiod -o=jsonpath='{.
 $ kubectl debug -it $ISTIOD -n istio-system --image=curlimages/curl -- curl localhost:15014/debug/config_dump?proxyID="$ZTUNNEL".istio-system
 {{< /text >}}
 
+## 使用 ztunnel 指标检查 xDS 更新 {#checking-xds-updates-with-ztunnel-metrics}
+
+要检查 ztunnel 代理是否正在从 istiod 接收配置更新，请比较该代理在一段时间内的 xDS 计数器。
+默认情况下，ztunnel 在端口 `15020` 的 `/metrics` 端点公开这些计数器。
+这些计数器是实验性的，可能会发生变化。
+
+| 计数器 | 标签 | 统计内容 |
+|---------|-------|----------|
+| `istio_xds_connection_terminations_total` | `reason` | 已结束的连接和连接失败的尝试 |
+| `istio_xds_message_total` | `url` | 收到的 xDS 响应，不考虑每个响应包含多少资源 |
+| `istio_xds_message_bytes_total` | `url` | 这些响应中资源载荷的字节数 |
+
+`url` 标签标识 xDS 资源类型。例如，如果一个响应只删除资源，
+消息计数会增加 1，而字节计数保持不变。
+
+代理会在验证更新之前对每个响应进行计数。如果消息计数增加，
+但预期配置仍然缺失，请[检查代理状态](#viewing-ztunnel-proxy-state)。
+
 ## 通过日志验证 ztunnel 流量 {#verifying-ztunnel-traffic-through-logs}
 
 可以使用标准 Kubernetes 日志工具来查询 ztunnel 的流量日志。
