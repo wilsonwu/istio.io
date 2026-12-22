@@ -11,7 +11,7 @@ owner: istio/wg-environments-maintainers
 test: no
 ---
 
-本页面最新更新时间为 2021 年 9 月 20 日。
+本页面最新更新时间为 2026 年 12 月 19 日。
 
 {{< boilerplate untested-document >}}
 
@@ -73,7 +73,10 @@ $ oci ce cluster create-kubeconfig \
 $ kubectl get nodes
 {{< /text >}}
 
-您现在可以使用 [`istioctl`](../../install/istioctl/)、(Helm)(../../install/helm/) 安装或手动安装 Istio。
+您现在可以使用 [`istioctl`](../../install/istioctl/)、
+[Helm](../../install/helm/) 或手动方式安装 Istio。
+在 OKE 上，您也可以部署由 Oracle 管理的 Istio [集群插件][ADDON]，
+而无需自行安装。该插件需要增强型集群，并且不支持虚拟节点池。
 
 [CREATE]: https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengcreatingclusterusingoke.htm
 [API]: https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengcreatingclusterusingoke_topic-Using_the_API.htm
@@ -85,3 +88,4 @@ $ kubectl get nodes
 [CONCEPTS]: https://docs.oracle.com/en-us/iaas/Content/GSG/Concepts/concepts.htm
 [BASTION]: https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengdownloadkubeconfigfile.htm#localdownload
 [CONSOLE]: https://docs.oracle.com/en-us/iaas/Content/GSG/Concepts/console.htm
+[ADDON]: https://docs.oracle.com/en-us/iaas/Content/ContEng/Tasks/contengistio-cluster-add-on.htm
